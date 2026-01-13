@@ -1,0 +1,66 @@
+/* cart.css */
+body {
+    font-family: Poppins-Regular, sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    font-family: Poppins-Bold;
+    color: #333;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #f8f9fa;
+}
+
+.btn {
+    display: inline-block;
+    background: #e8519e;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+/* Cart Icon Styles */
+.cart-link {
+    position: relative;
+    color: #666;
+    text-decoration: none;
+    font-family: Poppins-Medium;
+}
+
+.cart-link i {
+    margin-right: 5px;
+    font-size: 18px;
+}
+
+.cart-count {
+    background: #e8519e;
+    color: #fff;
+    border-radius: 50%;
+    padding: 2px 8px;
+    font-size: 12px;
+    position: absolute;
+    top: -10px;
+    right: -15px;
+    min-width: 20px;
+    text-align: center;
+}

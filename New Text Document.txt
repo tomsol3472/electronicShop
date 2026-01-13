@@ -1,0 +1,84 @@
+<?php
+// profile.php - Customer profile management
+session_start();
+require_once "db_connect.php";
+
+if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "customer") {
+    header("Location: login.php");
+    exit();
+}
+
+$user_id = $_SESSION["user_id"];
+$error = $success = "";
+
+// Fetch current user data
+$sql = "SELECT * FROM users WHERE id = ?";
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("i", $user_id);
+$stmt->execute();
+$user = $stmt->get_result()->fetch_assoc();
+
+// Handle form update
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $first_name = trim($_POST["first_name"]);
+    $last_name = trim($_POST["last_name"]);
+    $phone = trim($_POST["phone"]);
+    $address = trim($_POST["address"]);
+
+    $update_sql = "UPDATE users SET first_name = ?, last_name = ?, phone = ?, address = ? WHERE id = ?";
+    $stmt = $conn->prepare($update_sql);
+    $stmt->bind_param("sssisi", $first_name, $last_name, $phone, $address, $user_id);
+    
+    if ($stmt->execute()) {
+        $success = "Profile updated successfully!";
+        // Refresh user data
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("i", $user_id);
+        $stmt->execute();
+        $user = $stmt->get_result()->fetch_assoc();
+    } else {
+        $error = "Update failed. Try again.";
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Electronic Shop</title>
+    <link rel="stylesheet" href="signup.css"> <!-- Reuse signup styles for form -->
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h2>My Profile 👤</h2>
+            <p class="subtitle">Update your information</p>
+
+            <?php if ($error): ?><div class="error"><?= htmlspecialchars($error) ?></div><?php endif; ?>
+            <?php if ($success): ?><div class="success"><?= htmlspecialchars($success) ?></div><?php endif; ?>
+
+            <form method="POST" action="">
+                <div class="input-group">
+                    <label>First Name</label>
+                    <input type="text" name="first_name" value="<?= htmlspecialchars($user['first_name'] ?? '') ?>" required>
+                </div>
+                <div class="input-group">
+                    <label>Last Name</label>
+                    <input type="text" name="last_name" value="<?= htmlspecialchars($user['last_name'] ?? '') ?>" required>
+                </div>
+                <div class="input-group">
+                    <label>Phone</label>
+                    <input type="text" name="phone" value="<?= htmlspecialchars($user['phone'] ?? '') ?>">
+                </div>
+                <div class="input-group">
+                    <label>Address</label>
+                    <textarea name="address"><?= htmlspecialchars($user['address'] ?? '') ?></textarea>
+                </div>
+                <button type="submit" class="btn">Update Profile</button>
+            </form>
+            <p><a href="home.php">Back to Home</a></p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,135 @@
+body {
+    font-family: Poppins-Regular, sans-serif;
+    background: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-family: Poppins-Bold;
+    color: #333;
+}
+
+nav a {
+    margin-left: 15px;
+    color: #666;
+    text-decoration: none;
+}
+
+.cart-link {
+    position: relative;
+}
+
+.cart-link i {
+    margin-right: 5px;
+    font-size: 18px;
+}
+
+.cart-count {
+    background: #e8519e;
+    color: #fff;
+    border-radius: 50%;
+    padding: 2px 8px;
+    font-size: 12px;
+    position: absolute;
+    top: -10px;
+    right: -15px;
+    min-width: 20px;
+    text-align: center;
+}
+
+.order-history table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.order-history th, .order-history td {
+    padding: 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.order-history th {
+    background: #f8f9fa;
+    font-family: Poppins-Medium;
+    color: #333;
+}
+
+.order-history .status-pending { color: #e0a800; }
+.order-history .status-confirmed { color: #1e90ff; }
+.order-history .status-processing { color: #ff4500; }
+.order-history .status-shipped { color: #6a5acd; }
+.order-history .status-delivered { color: #2e8b57; }
+.order-history .status-cancelled { color: #dc143c; }
+
+.toggle-details {
+    background: #e8519e;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: Poppins-Medium;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.toggle-details i {
+    transition: transform 0.3s;
+}
+
+.toggle-details.active i {
+    transform: rotate(180deg);
+}
+
+.details-content {
+    padding: 15px;
+}
+
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+.items-table th, .items-table td {
+    padding: 10px;
+    border: 1px solid #eee;
+}
+
+.items-table th {
+    background: #f8f9fa;
+}
+
+.no-orders {
+    text-align: center;
+    font-family: Poppins-Regular;
+    color: #666;
+    font-size: 16px;
+}
+
+@media (max-width: 768px) {
+    .order-history th, .order-history td {
+        padding: 10px;
+    }
+    .toggle-details {
+        font-size: 14px;
+        padding: 6px 10px;
+    }
+}
